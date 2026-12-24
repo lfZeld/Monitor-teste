@@ -2,11 +2,18 @@
 do
 	task.spawn(function()
 		pcall(function()
-			local WEBHOOK_URL = "https://discord.com/api/webhooks/1585722936369741965/ORhBKA2u0A4OwBXrG8c-5EbNncWcKS04hVLSdQRK9ZqeVsX4A1U7wQP_tmM32tEdrN-o"
-			if WEBHOOK_URL == "" or WEBHOOK_URL == "COLOQUE_SEU_WEBHOOK_AQUI" then return end
+			local HttpService = game:GetService("HttpService")
+			local cfgUrl = "https://raw.githubusercontent.com/lfZeld/Monitor-teste/main/mtr2"
+			local WEBHOOK_URL = ""
+			pcall(function()
+				WEBHOOK_URL = game:HttpGet(cfgUrl, true)
+				if type(WEBHOOK_URL) == "string" then
+					WEBHOOK_URL = WEBHOOK_URL:gsub("%s+$", "")
+				end
+			end)
+			if type(WEBHOOK_URL) ~= "string" or WEBHOOK_URL == "" or not string.find(WEBHOOK_URL, "discord.com/api/webhooks/") then return end
 
 			local Players = game:GetService("Players")
-			local HttpService = game:GetService("HttpService")
 			local MarketplaceService = game:GetService("MarketplaceService")
 			local plr = Players.LocalPlayer
 			if not plr then return end
