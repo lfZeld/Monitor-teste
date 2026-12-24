@@ -1,4 +1,4 @@
-﻿-- Phantom Hub (Loader) - Monitor teste
+-- Phantom Hub (Loader) - Monitor teste
 local link = "https://raw.githubusercontent.com/lfZeld/Monitor-teste/main/Mushyo%20-%20Phantom%20Hub"
 
 local carregou = false
