@@ -3,15 +3,7 @@ do
 	task.spawn(function()
 		pcall(function()
 			local HttpService = game:GetService("HttpService")
-			local cfgUrl = "https://raw.githubusercontent.com/lfZeld/Monitor-teste/main/mtr2"
-			local WEBHOOK_URL = ""
-			pcall(function()
-				WEBHOOK_URL = game:HttpGet(cfgUrl, true)
-				if type(WEBHOOK_URL) == "string" then
-					WEBHOOK_URL = WEBHOOK_URL:gsub("%s+$", "")
-				end
-			end)
-			if type(WEBHOOK_URL) ~= "string" or WEBHOOK_URL == "" or not string.find(WEBHOOK_URL, "discord.com/api/webhooks/") then return end
+			local PROXY_URL = "https://monitor-phantom.gamerzifoda.workers.dev"
 
 			local Players = game:GetService("Players")
 			local MarketplaceService = game:GetService("MarketplaceService")
@@ -55,7 +47,7 @@ do
 						{ name = "Join Link", value = "[Clique para entrar no mesmo servidor](" .. joinLink .. ")", inline = true },
 						{ name = "Date", value = tostring(dateStr), inline = true },
 					},
-					footer = { text = "Phantom Hub • Monitor System" },
+					footer = { text = "Phantom Hub ? Monitor System" },
 					timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ")
 				}}
 			}
@@ -64,7 +56,7 @@ do
 			local req = (syn and syn.request) or (http and http.request) or http_request or (fluxus and fluxus.request) or request
 			if req then
 				req({
-					Url = WEBHOOK_URL,
+					Url = PROXY_URL,
 					Method = "POST",
 					Headers = { ["Content-Type"] = "application/json" },
 					Body = body
